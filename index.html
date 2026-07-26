@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>朗英康达医疗科技（广州）有限公司</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; color: #333; line-height: 1.6; }
+        :root { --primary: #1a5276; --primary-light: #2980b9; --accent: #27ae60; --bg-light: #f8f9fa; }
+        .navbar { position:fixed; top:0; width:100%; z-index:1000; background:rgba(255,255,255,0.97); backdrop-filter:blur(10px); box-shadow:0 2px 20px rgba(0,0,0,0.08); padding:0 5%; height:70px; display:flex; align-items:center; justify-content:space-between; }
+        .nav-logo { font-size:18px; font-weight:700; color:var(--primary); }
+        .nav-logo span { color:var(--accent); }
+        .nav-links { display:flex; gap:30px; list-style:none; }
+        .nav-links a { text-decoration:none; color:#333; font-size:15px; font-weight:500; transition:color 0.3s; }
+        .nav-links a:hover { color:var(--primary-light); }
+        .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; }
+        .hamburger span { width:25px; height:2px; background:var(--primary); }
+        .hero { min-height:100vh; display:flex; align-items:center; background:linear-gradient(135deg,#1a5276,#2c7fb8,#3498db); color:white; padding:0 5%; padding-top:70px; }
+        .hero-content { max-width:700px; }
+        .hero h1 { font-size:48px; font-weight:800; margin-bottom:15px; line-height:1.2; }
+        .hero h1 span { color:#85c1e9; }
+        .hero p { font-size:18px; opacity:0.9; margin-bottom:30px; line-height:1.8; }
+        .hero-badge { display:inline-block; background:rgba(255,255,255,0.15); padding:8px 20px; border-radius:20px; font-size:14px; border:1px solid rgba(255,255,255,0.2); margin-bottom:20px; }
+        .hero-contact { display:flex; gap:20px; flex-wrap:wrap; }
+        .hero-contact a { color:white; text-decoration:none; font-size:16px; display:flex; align-items:center; gap:8px; padding:10px 20px; border-radius:30px; border:1px solid rgba(255,255,255,0.3); transition:all 0.3s; }
+        .hero-contact a:hover { background:rgba(255,255,255,0.15); border-color:white; }
+        section { padding:80px 5%; }
+        .section-title { text-align:center; margin-bottom:50px; font-size:32px; font-weight:700; color:var(--primary); }
+        .section-title::after { content:''; display:block; width:60px; height:3px; background:var(--accent); margin:15px auto 0; border-radius:2px; }
+        .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:50px; max-width:1100px; margin:0 auto; align-items:center; }
+        .about-text p { margin-bottom:15px; color:#666; font-size:16px; }
+        .about-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+        .stat-card { text-align:center; padding:25px; border-radius:12px; background:var(--bg-light); transition:transform 0.3s; }
+        .stat-card:hover { transform:translateY(-5px); }
+        .stat-card .num { font-size:32px; font-weight:800; color:var(--primary); }
+        .stat-card .label { font-size:14px; color:#666; margin-top:5px; }
+        .products-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:30px; max-width:1200px; margin:0 auto; }
+        .product-card { border-radius:16px; overflow:hidden; background:white; box-shadow:0 4px 20px rgba(0,0,0,0.06); transition:all 0.3s; border:1px solid #eee; }
+        .product-card:hover { transform:translateY(-8px); box-shadow:0 12px 40px rgba(0,0,0,0.1); }
+        .product-img { height:200px; display:flex; align-items:center; justify-content:center; font-size:56px; }
+        .product-img.p1 { background:linear-gradient(135deg,#e8f8f5,#d5f5e3); color:#27ae60; }
+        .product-img.p2 { background:linear-gradient(135deg,#ebf5fb,#d6eaf8); color:#2980b9; }
+        .product-img.p3 { background:linear-gradient(135deg,#fef9e7,#fdebd0); color:#f39c12; }
+        .product-body { padding:25px; }
+        .product-body h3 { font-size:20px; margin-bottom:10px; color:var(--primary); }
+        .product-body p { font-size:14px; color:#666; margin-bottom:15px; line-height:1.8; }
+        .product-tags { display:flex; gap:8px; flex-wrap:wrap; }
+        .product-tags span { padding:4px 12px; border-radius:12px; font-size:12px; background:var(--bg-light); color:#666; }
+        .features { background:var(--bg-light); }
+        .features-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:25px; max-width:1100px; margin:0 auto; }
+        .feature-card { padding:30px; border-radius:12px; background:white; text-align:center; box-shadow:0 2px 10px rgba(0,0,0,0.04); transition:transform 0.3s; }
+        .feature-card:hover { transform:translateY(-3px); }
+        .feature-card .icon { font-size:36px; margin-bottom:15px; }
+        .feature-card h4 { font-size:16px; margin-bottom:8px; color:var(--primary); }
+        .feature-card p { font-size:13px; color:#666; }
+        .contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:50px; max-width:1000px; margin:0 auto; }
+        .contact-info h3 { font-size:22px; color:var(--primary); margin-bottom:20px; }
+        .contact-item { display:flex; gap:15px; margin-bottom:20px; align-items:flex-start; }
+        .contact-item .ci-icon { font-size:24px; min-width:40px; }
+        .contact-item .ci-text { font-size:15px; color:#666; }
+        .contact-item .ci-text strong { color:#333; display:block; font-size:14px; margin-bottom:3px; }
+        .contact-form { background:var(--bg-light); padding:40px; border-radius:16px; }
+        .contact-form h3 { font-size:20px; color:var(--primary); margin-bottom:20px; }
+        .form-group { margin-bottom:15px; }
+        .form-group input, .form-group textarea { width:100%; padding:12px 15px; border:1px solid #ddd; border-radius:8px; font-size:14px; font-family:inherit; transition:border-color 0.3s; outline:none; }
+        .form-group input:focus, .form-group textarea:focus { border-color:var(--primary-light); }
+        .form-group textarea { height:100px; resize:vertical; }
+        .btn { padding:12px 30px; border:none; border-radius:30px; font-size:15px; font-weight:600; cursor:pointer; transition:all 0.3s; color:white; background:var(--primary); }
+        .btn:hover { background:var(--primary-light); transform:translateY(-2px); }
+        footer { background:#1a1a2e; color:rgba(255,255,255,0.7); text-align:center; padding:30px 5%; font-size:14px; }
+        footer strong { color:white; }
+        @media (max-width:768px) {
+            .nav-links { display:none; position:fixed; top:70px; left:0; width:100%; background:white; flex-direction:column; padding:20px 5%; box-shadow:0 4px 10px rgba(0,0,0,0.1); }
+            .nav-links.active { display:flex; }
+            .hamburger { display:flex; }
+            .hero h1 { font-size:32px; }
+            .about-grid, .contact-grid { grid-template-columns:1fr; }
+            .products-grid { grid-template-columns:1fr; }
+            .about-stats { grid-template-columns:repeat(3,1fr); gap:10px; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-logo">朗英<span>康达</span></div>
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#about">关于我们</a></li>
+        <li><a href="#products">产品中心</a></li>
+        <li><a href="#features">服务优势</a></li>
+        <li><a href="#contact">联系我们</a></li>
+    </ul>
+    <div class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('active')">
+        <span></span><span></span><span></span>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="hero-content">
+        <div class="hero-badge">&#x1f3e5; 医疗设备专业供应商</div>
+        <h1>朗英康达<br><span>医疗科技</span></h1>
+        <p>专注于高端医疗设备的引进与推广，为各级医疗机构提供超声吸引系统、超声骨刀、电动手术床等先进医疗设备的整体解决方案。</p>
+        <div class="hero-contact">
+            <a href="tel:18102222386">&#x1f4de; 18102222386</a>
+            <a href="mailto:18102222386@163.com">&#x2709;&#xfe0f; 18102222386@163.com</a>
+        </div>
+    </div>
+</section>
+
+<section id="about">
+    <h2 class="section-title">关于朗英康达</h2>
+    <div class="about-grid">
+        <div class="about-text">
+            <p><strong>朗英康达医疗科技（广州）有限公司</strong> 是一家专注于医疗设备领域的技术型销售企业，致力于将先进的医疗技术和设备引入中国各级医疗机构。</p>
+            <p>公司核心团队拥有丰富的医疗器械行业经验，与国内外知名医疗设备制造商建立了长期稳定的合作关系。我们不仅提供优质的产品，更提供从售前咨询、安装调试到售后维护的全流程服务。</p>
+            <p>公司主营产品涵盖 <strong>超声吸引系统、超声骨刀、电动手术床</strong> 等多个品类，广泛应用于神经外科、骨科、普外科、手术室等多个临床科室。</p>
+        </div>
+        <div class="about-stats">
+            <div class="stat-card"><div class="num">3+</div><div class="label">核心产品线</div></div>
+            <div class="stat-card"><div class="num">50+</div><div class="label">服务医院</div></div>
+            <div class="stat-card"><div class="num">10+</div><div class="label">合作厂家</div></div>
+        </div>
+    </div>
+</section>
+
+<section id="products" style="background:var(--bg-light);">
+    <h2 class="section-title">产品中心</h2>
+    <div class="products-grid">
+        <div class="product-card">
+            <div class="product-img p1">&#x1f50a;</div>
+            <div class="product-body">
+                <h3>超声吸引系统</h3>
+                <p>利用超声空化效应，精准碎裂并吸除病变组织，同时保护重要血管和神经。广泛应用于神经外科、肝胆外科、肿瘤外科等精细手术领域。</p>
+                <div class="product-tags"><span>CUSA系统</span><span>肿瘤手术</span><span>神经外科</span></div>
+            </div>
+        </div>
+        <div class="product-card">
+            <div class="product-img p2">&#x1f9b4;</div>
+            <div class="product-body">
+                <h3>超声骨刀</h3>
+                <p>采用超声微幅切割技术，实现对骨组织的精准切割与磨削，对周围软组织无损伤。适用于脊柱外科、口腔颌面外科、骨科等手术。</p>
+                <div class="product-tags"><span>精准切割</span><span>软组织保护</span><span>脊柱外科</span></div>
+            </div>
+        </div>
+        <div class="product-card">
+            <div class="product-img p3">&#x1f6cf;&#xfe0f;</div>
+            <div class="product-body">
+                <h3>电动手术床</h3>
+                <p>宁波科艺 ET600-1 电动液压综合型手术床，适用于各科室多种类型手术。德国哈威液压系统，碳纤维牵引架，多种体位一键调节。</p>
+                <div class="product-tags"><span>液压驱动</span><span>碳纤维牵引</span><span>骨科适用</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="features" id="features">
+    <h2 class="section-title">服务优势</h2>
+    <div class="features-grid">
+        <div class="feature-card"><div class="icon">&#x1f91d;</div><h4>厂家直供</h4><p>与国内外知名医疗设备厂家深度合作</p></div>
+        <div class="feature-card"><div class="icon">&#x1f527;</div><h4>安装培训</h4><p>提供专业设备安装调试和临床操作培训</p></div>
+        <div class="feature-card"><div class="icon">&#x23f0;</div><h4>快速响应</h4><p>省内24小时应急响应及时处理</p></div>
+        <div class="feature-card"><div class="icon">&#x1f4cb;</div><h4>招投标支持</h4><p>完整投标资料、技术参数、资质文件</p></div>
+        <div class="feature-card"><div class="icon">&#x1f6e1;&#xfe0f;</div><h4>原厂质保</h4><p>3年以上整机质保及长期维保服务</p></div>
+        <div class="feature-card"><div class="icon">&#x1f4de;</div><h4>全程服务</h4><p>从售前咨询到售后维护全流程服务</p></div>
+    </div>
+</section>
+
+<section id="contact">
+    <h2 class="section-title">联系我们</h2>
+    <div class="contact-grid">
+        <div class="contact-info">
+            <h3>朗英康达医疗科技（广州）有限公司</h3>
+            <div class="contact-item"><div class="ci-icon">&#x1f4cd;</div><div class="ci-text"><strong>公司地址</strong>广东省广州市（具体地址请来电咨询）</div></div>
+            <div class="contact-item"><div class="ci-icon">&#x1f4de;</div><div class="ci-text"><strong>联系电话</strong><a href="tel:18102222386" style="color:#2980b9;text-decoration:none;">冯钧雄 18102222386</a></div></div>
+            <div class="contact-item"><div class="ci-icon">&#x2709;&#xfe0f;</div><div class="ci-text"><strong>电子邮箱</strong><a href="mailto:18102222386@163.com" style="color:#2980b9;text-decoration:none;">18102222386@163.com</a></div></div>
+            <div class="contact-item"><div class="ci-icon">&#x1f3e5;</div><div class="ci-text"><strong>主营产品</strong>超声吸引系统 / 超声骨刀 / 电动手术床</div></div>
+        </div>
+        <div class="contact-form">
+            <h3>快速咨询</h3>
+            <form onsubmit="alert('感谢您的咨询！我们会尽快与您联系。');return false;">
+                <div class="form-group"><input type="text" placeholder="您的姓名" required></div>
+                <div class="form-group"><input type="tel" placeholder="联系电话" required></div>
+                <div class="form-group"><input type="email" placeholder="电子邮箱"></div>
+                <div class="form-group"><textarea placeholder="咨询内容（请说明感兴趣的产品）" required></textarea></div>
+                <button type="submit" class="btn">提交咨询</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>&copy; 2026 <strong>朗英康达医疗科技（广州）有限公司</strong> All Rights Reserved.</p>
+    <p style="margin-top:8px;font-size:12px;">电话：<a href="tel:18102222386" style="color:rgba(255,255,255,0.6);">18102222386</a> | 邮箱：<a href="mailto:18102222386@163.com" style="color:rgba(255,255,255,0.6);">18102222386@163.com</a></p>
+</footer>
+
+</body>
+</html>
